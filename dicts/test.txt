@@ -1,0 +1,7 @@
+flag.txt
+robots.txt
+admin
+backup
+backup/db.sql
+/admin
+notexist123

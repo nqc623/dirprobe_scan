@@ -1,0 +1,19 @@
+# dirprobe 配置文件（TOML 格式）。用法：python main.py -c config.toml
+# 原则：命令行传了的参数以命令行为准，这里只写“每次都一样”的设置。
+# 配置项的名字和命令行参数一一对应，写错名字会直接报错。
+
+url = "http://127.0.0.1:6236"  # 目标（也可以每次扫的时候用 -u 传）
+dict_path = "dicts/big.txt"  # 字典文件
+status = "200,301,302,403"  # 命中状态码白名单
+threads = 10  # 并发线程数
+rate = 0  # 全局限速（请求/秒），0 = 不限
+timeout = 10.0  # 单请求超时秒数
+output = "result/result.txt"  # 结果文件
+retries = 2  # 一条请求失败后最多重试几次，每试一次换一个代理
+
+# 代理：写在下面这个列表里，或者用 proxy_file 指定一个文件（一行一个）。两处都不写就是直连。
+proxies = [
+    # "http://127.0.0.1:8080",      # 不写协议头也行，会自动补成 http://
+    # "socks5://127.0.0.1:1080",    # socks 代理要先 pip install httpx[socks]
+]
+# proxy_file = "proxies.txt"
